@@ -1,0 +1,110 @@
+{
+  "input_source": "simulation",
+  "valid_map": true,
+  "map": {
+    "wet_c": 27.481703516043044,
+    "dry_c": 37.0,
+    "median_c": 28.317069272755244,
+    "spread_c": 4.480523290984809,
+    "air_c": 32.0,
+    "cell_m": 20.0,
+    "hold": ""
+  },
+  "profile": {
+    "single_flow_lps": 10.0,
+    "paired_flow_lps": 8.0,
+    "single_kw": 5.0,
+    "paired_kw": 10.0,
+    "single_fuel_lph": 2.8,
+    "paired_fuel_lph": 3.9,
+    "min_gain_l": 0.25,
+    "overlap_verified": true,
+    "start_gap_min": 1.0
+  },
+  "jobs": [
+    {
+      "row": 2,
+      "col": 2,
+      "volume_m3": 144.0,
+      "due_h": 4.5,
+      "approved": true,
+      "cleared_h": 0.0
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "volume_m3": 108.0,
+      "due_h": 7.0,
+      "approved": true,
+      "cleared_h": 1.0
+    }
+  ],
+  "result": {
+    "status": "OVERLAP",
+    "reason": "Overlap selected. Meter actual delivered volume in both zones.",
+    "a": {
+      "row": 2,
+      "col": 2,
+      "volume_m3": 144.0,
+      "due_h": 4.5,
+      "approved": true,
+      "cleared_h": 0.0,
+      "stress": 0.59,
+      "alert": "INSPECT FIRST"
+    },
+    "b": {
+      "row": 3,
+      "col": 5,
+      "volume_m3": 108.0,
+      "due_h": 7.0,
+      "approved": true,
+      "cleared_h": 1.0,
+      "stress": 0.44,
+      "alert": "INSPECT"
+    },
+    "base": {
+      "a_only_h": 4.0,
+      "overlap_h": 0.0,
+      "b_only_h": 3.0,
+      "a_finish_h": 4.0,
+      "b_finish_h": 7.0,
+      "loaded_fuel_l": 19.599999999999998,
+      "ac_kwh": 35.0,
+      "kwh_per_l": 1.7857142857142858,
+      "passed_windows_and_equipment": true,
+      "a_delivered_m3": 144.0,
+      "b_delivered_m3": 108.0
+    },
+    "plan": {
+      "a_only_h": 1.9999999999999996,
+      "overlap_h": 2.5000000000000004,
+      "b_only_h": 0.9999999999999996,
+      "a_finish_h": 4.5,
+      "b_finish_h": 5.5,
+      "loaded_fuel_l": 18.15,
+      "ac_kwh": 40.0,
+      "kwh_per_l": 2.203856749311295,
+      "passed_windows_and_equipment": true,
+      "a_delivered_m3": 144.0,
+      "b_delivered_m3": 108.0
+    },
+    "maximum_overlap_comparison": {
+      "a_only_h": 1.0,
+      "overlap_h": 3.75,
+      "b_only_h": 0.0,
+      "a_finish_h": 4.75,
+      "b_finish_h": 4.75,
+      "loaded_fuel_l": 17.425,
+      "ac_kwh": 42.5,
+      "kwh_per_l": 2.4390243902439024,
+      "passed_windows_and_equipment": false,
+      "a_delivered_m3": 144.0,
+      "b_delivered_m3": 108.0
+    },
+    "flow_break_even_lps": 6.964285714285714,
+    "gain_per_overlap_h_l": 0.5799999999999996,
+    "saved_l": 1.4499999999999993,
+    "saved_percent": 7.397959183673468,
+    "avoided_direct_co2_kg": 3.90327415961782
+  }
+}

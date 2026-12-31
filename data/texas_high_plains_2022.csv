@@ -1,0 +1,10 @@
+county_fips,county,all_farms,land_in_farms_acres,irrigated_acres,cotton_acres_all,source_url
+48069,Castro,415,570818,121782,24231,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48069.pdf
+48107,Crosby,440,576011,48858,74540,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48107.pdf
+48115,Dawson,518,574896,35436,43466,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48115.pdf
+48153,Floyd,457,634965,61317,70663,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48153.pdf
+48189,Hale,779,575527,125825,95850,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48189.pdf
+48303,Lubbock,1286,465867,62819,46995,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48303.pdf
+48317,Martin,395,576851,20914,16362,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48317.pdf
+48341,Moore,218,511477,50415,17872,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48341.pdf
+48437,Swisher,441,542277,42612,30716,https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/County_Profiles/Texas/cp48437.pdf

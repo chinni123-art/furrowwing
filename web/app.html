@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18231e">
+<meta name="description" content="Explore the FurrowWing modular farm drone concept. Inspect canopy temperatures, log field checks and test pump timing in a local simulation.">
+<title>FurrowWing · Agricultural drone concept</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23ff7437' d='M0 6h17l7 8 7-8h17L24 34z M5 22h7l12 15 12-15h7L24 45z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:DM;src:url(@@REG@@) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(@@BOLD@@) format("woff");font-weight:700;font-display:swap}
+:root{--hero:url(@@FIELD@@)}
+@@CSS@@
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="wing" viewBox="0 0 48 40"><path fill="currentColor" stroke="none" d="M0 4h15l9 10L33 4h15L24 30 0 4ZM4 19h6l14 15 14-15h6L24 40 4 19ZM19 3l5-3 5 3-5 6z"/></symbol>
+ <symbol id="scanmark" viewBox="0 0 24 24"><path d="M3 8V4a1 1 0 0 1 1-1h4m8 0h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M2 12h20"/><path d="M7 8h10M7 16h10" opacity=".5"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+ <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v13M6 9l6-6 6 6"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M4 16v5h16v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+ <symbol id="therm" viewBox="0 0 24 24"><path d="M8 5a3 3 0 1 1 6 0v8a5 5 0 1 1-6 0zM11 8v9M17 5h3m-3 4h2"/><circle cx="11" cy="17" r="1.3"/></symbol>
+ <symbol id="photo" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="bands" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+ <symbol id="radio" viewBox="0 0 24 24"><path d="M5 17a10 10 0 0 1 0-14m14 0a10 10 0 0 1 0 14M8 14a6 6 0 0 1 0-8m8 0a6 6 0 0 1 0 8m-4-2v10"/><circle cx="12" cy="10" r="2"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10q0 5-7 12-7-7-7-12a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar">
+ <a href="#overview" class="brand"><svg><use href="#wing"/></svg>FurrowWing</a>
+ <nav id="nav" aria-label="Main"><a href="#overview">Overview</a><a href="#drone">Drone</a><a href="#scan">Field scan</a><a href="#irrigation">Irrigation</a><a href="#research">Research</a></nav>
+ <a href="#scan" class="try btn"><svg><use href="#scanmark"/></svg>Open demo</a>
+ <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="overview">
+ <div class="hero">
+  <div class="wrap heroBody">
+   <div class="intro">
+    <div class="eyebrow">Modular farm drone <span>/</span> FW-01</div>
+    <h1>Crop scouting<br>from above<span>.</span></h1>
+    <p>Find warm patches in your crops, check the soil below and plan your next irrigation visit.</p>
+    <div class="actions"><a class="btn primary" href="#scan"><svg><use href="#scanmark"/></svg>Try field scan</a><a class="btn glass" href="#drone"><svg><use href="#cube"/></svg>Explore drone</a></div>
+   </div>
+   <div class="showcase">
+    <img id="droneImage" src="@@PHOTO@@" alt="FW-01 quadcopter CAD concept with orange arm markings, skids and thermal camera">
+    <a class="callout" href="#drone"><i></i> Thermal pod</a>
+   </div>
+  </div>
+  <div class="wrap heroFoot"><span><svg><use href="#pin"/></svg>Texas High Plains &nbsp; / &nbsp; Proposed pilot</span><span>Concept rendering &nbsp; · &nbsp; No flight tests</span></div>
+ </div>
+ <section class="wrap chapter" id="drone" aria-label="Drone configurator">
+  <div class="eyebrow">Aircraft design</div>
+  <div class="splitHeading"><h2>One drone, four payloads.</h2><span class="tag">CAD prototype</span></div>
+  <div class="config">
+   <div class="stage">
+    <div class="stageBar"><span class="mono" id="partLabel">FW-01 / THERMAL</span><button id="explode" aria-pressed="false">Detach pod</button></div>
+    <canvas id="model" tabindex="0" role="img" aria-label="3D aircraft. Drag or use the arrow keys to rotate."></canvas><img id="fallback" hidden alt="Selected pod close-up">
+    <div class="stageBar bottom"><span id="viewHint">Drag to rotate</span><div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset3d">Reset</button></div></div>
+   </div>
+   <div class="payload">
+    <div class="podList" aria-label="Select an attachment">
+     <button data-pod="0" aria-pressed="true"><svg><use href="#therm"/></svg>Thermal</button>
+     <button data-pod="1" aria-pressed="false"><svg><use href="#photo"/></svg>RGB camera</button>
+     <button data-pod="2" aria-pressed="false"><svg><use href="#bands"/></svg>Multispectral</button>
+     <button data-pod="3" aria-pressed="false"><svg><use href="#radio"/></svg>Probe relay</button>
+    </div>
+    <div id="podDetail" aria-live="polite"></div>
+   </div>
+  </div>
+  <div class="specs"><div><strong>416 × 376 mm</strong>Motor center spacing</div><div><strong>280 mm</strong>Rotor diameter</div><div><strong>1 pod at a time</strong>Shared belly mount</div><div><strong>Unflown concept</strong>Range and payload unknown</div></div>
+  <section class="explain">
+    <div><div class="eyebrow">Why heat matters</div><h2>Leaves cool as they lose water.</h2></div>
+    <div><p>When a plant closes the tiny pores on its leaves to conserve water, less water evaporates. The leaves can warm up before you see wilting. A thermal scan can help pick the first rows to visit.</p>
+    <p>Sun, wind, exposed soil and disease can change the temperature too. Compare a warm patch with a cooler one, check moisture at root depth and inspect the irrigation line. Repeat the scan after a repair under similar conditions.</p>
+    <a href="#scan" class="btn primary">Inspect a sample field</a></div>
+  </section>
+  <details><summary>What works today?</summary><p>The browser analyzes canopy-only temperature grids, records scout observations, calculates water volume from an independently chosen depth and simulates pump timing. The drone and four sensor housings exist in CAD. In this model the thermal pod clears level ground by just 15.1 mm. Test skid flex and the camera’s full tilt on a bench before building a flying prototype. Flight, camera capture, image processing, radio links and mechanical fit remain untested. The software cannot diagnose a disease, measure underground moisture from the air, apply water or control pumps.</p></details>
+ </section>
+</section>
+<section class="wrap page" id="scan" hidden>
+ <div class="eyebrow">Scouting workspace</div>
+ <div class="splitHeading"><h1>Field scan</h1><div class="actions">
+ <button id="openInput" class="btn outline"><svg><use href="#upload"/></svg>Import CSV</button>
+ <button id="export" class="btn dark"><svg><use href="#save"/></svg>Export report</button></div></div>
+ <p class="lede">Select a zone to plan a field check. Warm leaves can signal reduced cooling, but only a ground check can confirm the cause.</p>
+ <div class="controlRow"><div><label for="sample">Grid</label><select id="sample"><option value="0">Two warm patches</option><option value="1">Uniform heat</option><option value="2">Uneven heat</option></select></div><span class="tag" id="gridOrigin">Simulation</span><span id="fieldStats"></span></div>
+ <p id="warning" role="alert" class="warning" hidden></p>
+ <div class="scanGrid">
+  <div class="panel mapPanel">
+   <div class="line"><h2>Canopy map</h2><div class="switch"><button id="temp" aria-pressed="true">Temperature</button><button id="score" aria-pressed="false">Heat score</button></div></div>
+   <div class="map" id="map"><canvas id="heat"></canvas><div id="zones" aria-label="Zone grid"></div></div>
+   <div class="legend"><span id="cold"></span><div></div><span id="hot"></span></div>
+   <div class="caption" id="mapNote"></div>
+  </div>
+  <div class="panel inspect">
+   <div class="line"><h2 id="zoneName">Zone</h2><select id="zoneSelect" aria-label="Choose a zone"></select></div>
+   <div id="readout" aria-live="polite"></div>
+   <label for="check">Field observation</label>
+   <select id="check"><option>Unchecked</option><option>Low root-zone moisture</option><option>Delivery issue</option><option>Soil moisture adequate</option><option>Other cause suspected</option><option>Rechecked after repair</option></select>
+   <label for="note">Scout notes</label><textarea rows="2" maxlength="350" id="note" placeholder="Probe depth, reading or follow-up date"></textarea>
+   <div class="caption" id="logStatus"></div>
+  </div>
+ </div>
+ <details><summary>How to read this map</summary>
+ <p>Each zone covers up to 10 × 10 cells. Rows start at A, columns at 1. The heat score is the mean of clipped cell values between the grid’s 5th percentile and air temperature plus 5 °C. A score of 0.30 flags a visit and 0.50 gives it priority. Flags use unrounded means. These are provisional thresholds, with no field accuracy estimate.</p>
+ <p>If the median reaches air plus 2 °C, check the entire field. Switch to uniform or uneven heat to see why a relative map can miss a hot background. Even a field below the warning threshold can be stressed. Use the arrow keys to move between zones. This display uses the CSV row order and has no GPS alignment.</p>
+ <p id="refs"></p></details>
+ <details><summary>How to follow up</summary><p>Check both flagged and unflagged rows. Log soil readings with depth and time. Walk along the irrigation line for blocked nozzles, leaks or pooling. If a repair is made, record a second inspection under comparable weather. Export the report before closing this tab or replacing a custom grid. Data stays in this browser session.</p></details>
+ <dialog id="importer"><form id="uploadForm">
+ <div class="line"><h2>Import canopy data</h2><button type="button" id="close" aria-label="Close">×</button></div>
+ <p>Choose a rectangular CSV of canopy temperatures in °C. Use numbers only, up to 200 rows × 200 columns and 2 MB. Remove soil and image artifacts before export. The file stays local.</p>
+ <button type="button" class="textlink" id="template">Get example CSV</button>
+ <label for="file">Canopy CSV</label><input type="file" id="file" accept=".csv,text/csv" required>
+ <div class="two"><label>Air at scan (°C)<input type="number" id="air" min="-60" max="60" step="any" required></label>
+ <label>Cell width (m)<input type="number" id="cell" min="0.01" max="1000" step="any" required></label></div>
+ <p class="caption">A new import replaces the previous custom grid and its notes. Sample notes are kept until you reload.</p>
+ <p role="alert" id="err"></p><button type="submit" class="btn dark">Analyze locally</button>
+ </form></dialog>
+</section>
+<section id="irrigation" class="wrap page" hidden>
+ <div class="eyebrow">FieldPair simulator</div><div class="splitHeading"><h1>Irrigation lab</h1><span class="tag">No equipment connected</span></div>
+ <p class="lede">Test two ways to run the same water orders. This simulation uses two matched pumps and a diesel generator. Field scans never create water orders.</p>
+ <div class="lab">
+  <div class="panel controls">
+   <h2>Operating conditions</h2>
+   <label for="flow">Paired flow per pump <output id="q" for="flow"></output></label><input id="flow" type="range" min="50" max="100" step="1" value="100">
+   <div class="scale"><span>5 L/s</span><span>10 L/s</span></div>
+   <label for="delay">Pump B cleared at <output id="b" for="delay"></output></label><input id="delay" type="range" min="0" max="8" step="1" value="2">
+   <div class="scale"><span>0 h</span><span>4 h</span></div>
+   <label class="check"><input type="checkbox" id="ready" checked>Assume supply, pressure and electrical capacity are verified</label>
+   <button id="restore" class="textlink">Reset simulation</button>
+  </div>
+  <div class="panel plan">
+   <div class="line"><h2 id="planName"></h2><span class="tag">Fixed 252 m³</span></div>
+   <div id="metrics" class="metrics" aria-live="polite"></div>
+   <div id="timeline"></div>
+   <p id="explanation"></p>
+   <div class="caption">A needs 144 m³ by hour 4.5. B needs 108 m³ by hour 7. Both run at 10 L/s alone.</div>
+  </div>
+ </div>
+ <details><summary>What changes the result?</summary><p>Shared operation can improve generator loading, but lower flow extends run time. One shared hour saves 2 × (paired flow / solo flow) × 2.8 − 3.9 liters. Try 8 L/s and then 6.5 L/s. The first deadline limits overlap at 8. At 6.5, sharing would burn more fuel.</p><p>The model requires a feasible solo sequence and a gain above 0.25 L. It uses constant fuel rates at 5 and 10 kW from a <a href="https://generator.kubota.com/products/60hz/sq_3250.html" target="_blank" rel="noopener">Kubota SQ-3250</a>. It excludes starting and idle consumption, variable losses and drone energy. An existing timer could match the result. The simulated fuel difference is unrelated to water savings.</p></details>
+ <section class="panel calc"><div><h2>Water volume calculator</h2><p>Enter a net depth chosen from soil measurements and local crop guidance. This independent calculation leaves the two pump orders unchanged.</p></div>
+ <div><div class="three"><label>Area (ha)<input id="area" type="number" min="0.001" max="100000" step="any" value="4" required></label><label>Depth (mm)<input id="depth" type="number" min="0" max="1000" step="any" value="3" required></label><label>Efficiency (%)<input id="eff" type="number" min="0.01" max="100" step="any" value="80" required></label></div>
+ <div id="volume" aria-live="polite"></div><div class="caption">Gross volume = hectares × depth in mm × 10 ÷ efficiency as a fraction. Initial values are examples.</div></div></section>
+</section>
+<section class="wrap page" id="research" hidden>
+ <div class="eyebrow">Research &amp; regional data</div>
+ <div class="splitHeading"><h1>Where to test first</h1><button id="paper" class="btn dark"><svg><use href="#save"/></svg>Research paper (PDF)</button></div>
+ <p class="lede">Hale County, Texas, is our proposed starting point. It leads the nine counties in a regional water conservation project in both irrigated area and total cotton acreage.</p>
+ <div class="researchGrid">
+  <div class="panel"><div class="line"><h2>U.S. irrigation</h2><select aria-label="Select a state" id="state"></select></div>
+   <div id="stateReport"></div>
+   <p class="caption">USDA 2023 Irrigation and Water Management Survey, Tables 7 and 25. Farms could report several timing methods. The percentages can overlap.</p>
+   <button class="textlink" id="downloadData">Download state data (CSV)</button>
+  </div>
+  <div class="panel"><div class="line"><h2>Texas High Plains</h2><select aria-label="County comparison" id="measure"><option value="irrigated_acres">Irrigated acres</option><option value="cotton_acres_all">Cotton acres</option></select></div>
+  <div id="countyChart"></div>
+  <p class="caption">2022 Census of Agriculture. Irrigated area covers all crops. Cotton acreage includes dryland farms. The overlap is unknown. Select any county to open its source.</p></div>
+ </div>
+ <section class="explain"><div><div class="eyebrow">Field trial proposal</div><h2>Can a scout find more problems in the same time?</h2></div><div>
+ <p>Texas growers over the Ogallala Aquifer face uneven water availability. Start with a grower who has a metered pivot and independent root-zone probes. There is no current field partnership.</p>
+ <p>Compare equal-time scouting routes with and without heat maps on separate, comparable blocks. Have a second person inspect both flagged and randomly chosen unflagged zones without seeing the predictions. Track confirmed faults, missed faults and time to repair. Compare water, diesel and harvest weights separately.</p>
+ </div></section>
+ <details open><summary>Evidence and limits</summary>
+ <ul class="sources">
+ <li><a href="https://doi.org/10.3390/rs11101240">Gerhards et al. (2019)</a> explain canopy cooling and what can distort thermal readings.</li>
+ <li><a href="https://doi.org/10.1007/s11119-025-10261-1">Ben-Gal et al. (2025)</a> combined drone imagery and field checks in cotton. They found lower irrigation amounts without a significant field-scale yield difference. They used a different cool reference. Their results do not validate this prototype.</li>
+ <li><a href="https://www.twdb.texas.gov/publications/reports/contracted_reports/doc/2213582650.pdf#page=5">Texas Alliance for Water Conservation, Task 1</a> documents the nine counties and regional sensor trials.</li>
+ <li><a href="https://www.nass.usda.gov/publications/agcensus/2022/online-resources/county-profiles/texas">USDA county profiles</a> and 2023 survey tables for <a href="https://data.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/fris_1_007_007.pdf">water applied</a> and <a href="https://data.nass.usda.gov/sites/default/files/publications/agcensus/2022/Online_Resources/Farm_and_Ranch_Irrigation_Survey/fris_1_025_025.pdf">irrigation timing</a> use different years and populations. The scale of irrigation alone cannot predict savings.</li>
+ </ul></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="#overview" class="brand"><svg><use href="#wing"/></svg>FurrowWing</a><span>Research prototype · No flight or pump control</span><a href="#research">Data &amp; sources</a></div></footer>
+<!--
+@@LICENSE@@
+@@OFL@@
+-->
+<script>const DB=@@DATA@@;
+const SCHEDULES=@@SCHEDULES@@;
+const PODS=@@PODS@@;
+const MESH="@@MESH@@";
+const PAPER="@@PAPER@@";</script>
+<script>@@MODEL@@</script>
+<script>@@VIEWER@@</script>
+<script>@@APP@@</script>
+</body></html>

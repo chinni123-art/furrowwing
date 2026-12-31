@@ -1,0 +1,29 @@
+{
+  "input_source": "csv",
+  "valid_map": true,
+  "map": {
+    "wet_c": 35.0,
+    "dry_c": 37.0,
+    "median_c": 35.0,
+    "spread_c": 1.5,
+    "air_c": 32.0,
+    "cell_m": 20.0,
+    "hold": "Widespread canopy heat. Verify water status independently before planning."
+  },
+  "profile": {
+    "single_flow_lps": 10.0,
+    "paired_flow_lps": 10.0,
+    "single_kw": 5.0,
+    "paired_kw": 10.0,
+    "single_fuel_lph": 2.8,
+    "paired_fuel_lph": 3.9,
+    "min_gain_l": 0.25,
+    "overlap_verified": true,
+    "start_gap_min": 1.0
+  },
+  "jobs": [],
+  "result": {
+    "status": "REVIEW",
+    "reason": "Widespread canopy heat. Verify water status independently before planning."
+  }
+}
